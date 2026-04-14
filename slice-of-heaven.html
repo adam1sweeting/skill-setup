@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>Slice of Heaven — Wood-Fired Pizza</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "background":               "#1a1208",
+            "surface":                  "#1a1208",
+            "surface-dim":              "#140d04",
+            "surface-low":              "#231a0f",
+            "surface-container":        "#271e13",
+            "surface-high":             "#32281d",
+            "surface-highest":          "#3d3327",
+            "card":                     "#2d1f0e",
+            "primary":                  "#DC2626",
+            "primary-dim":              "#bf0715",
+            "on-primary":               "#fff6f5",
+            "gold":                     "#e9c349",
+            "gold-dim":                 "#D4AF37",
+            "gold-muted":               "#af8d11",
+            "cream":                    "#f1e0ce",
+            "cream-muted":              "#cdc6b8",
+            "outline":                  "#5c403c",
+            "outline-subtle":           "#3d2e1a",
+          },
+          fontFamily: {
+            "headline": ["Newsreader", "serif"],
+            "body":     ["Plus Jakarta Sans", "sans-serif"],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* ── Material Symbols ── */
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+
+    /* ── Scroll behaviour ── */
+    html { scroll-behavior: smooth; }
+
+    /* ── Reduced motion ── */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      .floating { animation: none !important; }
+    }
+
+    /* ── Base ── */
+    body {
+      background-color: #1a1208;
+      color: #f1e0ce;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    /* ── Navbar scroll shadow ── */
+    .navbar-scrolled {
+      background-color: rgba(20, 13, 4, 0.92) !important;
+      box-shadow: 0 1px 24px 0 rgba(0,0,0,0.55);
+    }
+
+    /* ── Hero gradient overlay ── */
+    .hero-overlay {
+      background: linear-gradient(to top,
+        #1a1208 0%,
+        rgba(26, 18, 8, 0.55) 45%,
+        rgba(26, 18, 8, 0.15) 100%);
+    }
+
+    /* ── Floating animation ── */
+    @keyframes float {
+      0%, 100% { transform: translateY(0px);   }
+      50%       { transform: translateY(-10px); }
+    }
+    .floating { animation: float 4s ease-in-out infinite; }
+
+    @keyframes float-slow {
+      0%, 100% { transform: translateY(0px);  }
+      50%       { transform: translateY(-6px); }
+    }
+    .floating-slow { animation: float-slow 6s ease-in-out infinite; }
+
+    /* ── Pulse glow on CTA ── */
+    @keyframes pulse-glow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.4); }
+      50%       { box-shadow: 0 0 22px 6px rgba(220, 38, 38, 0.25); }
+    }
+    .btn-primary-glow { animation: pulse-glow 2.8s ease-in-out infinite; }
+
+    /* ── Scroll-reveal ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-left {
+      opacity: 0;
+      transform: translateX(-32px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+    .reveal-left.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    .reveal-right {
+      opacity: 0;
+      transform: translateX(32px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+    .reveal-right.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    .delay-100 { transition-delay: 0.10s; }
+    .delay-200 { transition-delay: 0.20s; }
+    .delay-300 { transition-delay: 0.30s; }
+    .delay-400 { transition-delay: 0.40s; }
+
+    /* ── Section divider flame ── */
+    .flame-divider {
+      background: linear-gradient(90deg, transparent, #DC2626 50%, transparent);
+      height: 1px;
+    }
+
+    /* ── Gold underline decoration ── */
+    .gold-rule::after {
+      content: '';
+      display: block;
+      width: 56px;
+      height: 3px;
+      background: #D4AF37;
+      margin-top: 12px;
+    }
+    .gold-rule-center::after {
+      content: '';
+      display: block;
+      width: 56px;
+      height: 3px;
+      background: #D4AF37;
+      margin: 12px auto 0;
+    }
+
+    /* ── Menu card hover ── */
+    .menu-card {
+      transition: transform 0.4s cubic-bezier(.25,.46,.45,.94),
+                  box-shadow 0.4s ease;
+    }
+    .menu-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 24px 60px rgba(0,0,0,0.55);
+    }
+    .menu-card:hover .card-img {
+      transform: scale(1.07);
+    }
+    .card-img {
+      transition: transform 0.7s cubic-bezier(.25,.46,.45,.94);
+    }
+    .menu-card:hover .card-btn {
+      background-color: #D4AF37;
+      color: #1a1208;
+    }
+
+    /* ── Review card ── */
+    .review-card {
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+    .review-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 16px 40px rgba(0,0,0,0.45);
+    }
+
+    /* ── Star rating ── */
+    .stars { color: #e9c349; letter-spacing: 1px; }
+
+    /* ── Scroll indicator ── */
+    @keyframes bounce-down {
+      0%, 100% { transform: translateY(0);   opacity: 0.5; }
+      50%       { transform: translateY(6px); opacity: 1;   }
+    }
+    .bounce-indicator { animation: bounce-down 1.8s ease-in-out infinite; }
+  </style>
+</head>
+
+<body class="bg-background text-cream font-body">
+
+<!-- ════════════════════════════════════════════════════
+     NAVBAR
+════════════════════════════════════════════════════ -->
+<nav id="navbar" class="fixed top-0 w-full z-50 transition-all duration-500"
+     style="background-color: rgba(20,13,4,0.5); backdrop-filter: blur(16px);">
+  <div class="max-w-7xl mx-auto px-6 md:px-10 py-5 flex items-center justify-between">
+
+    <!-- Logo -->
+    <a href="#hero" class="flex items-center gap-2 group">
+      <span class="material-symbols-outlined text-primary text-2xl"
+            style="font-variation-settings:'FILL' 1;">local_fire_department</span>
+      <span class="font-headline text-xl italic text-cream group-hover:text-gold transition-colors duration-300">
+        Slice of Heaven
+      </span>
+    </a>
+
+    <!-- Desktop nav -->
+    <div class="hidden md:flex items-center gap-8">
+      <a href="#about"  class="font-body text-sm tracking-wide text-cream-muted hover:text-gold transition-colors duration-300">About</a>
+      <a href="#menu"   class="font-body text-sm tracking-wide text-cream-muted hover:text-gold transition-colors duration-300">Menu</a>
+      <a href="#reviews" class="font-body text-sm tracking-wide text-cream-muted hover:text-gold transition-colors duration-300">Reviews</a>
+      <a href="#visit"  class="font-body text-sm tracking-wide text-cream-muted hover:text-gold transition-colors duration-300">Visit Us</a>
+    </div>
+
+    <!-- CTA -->
+    <a href="#menu"
+       class="hidden md:inline-flex items-center gap-2 bg-primary text-on-primary px-5 py-2.5 rounded text-sm font-semibold uppercase tracking-wider hover:bg-primary-dim transition-all duration-300 hover:scale-95">
+      <span class="material-symbols-outlined text-base" style="font-variation-settings:'FILL' 1;">local_pizza</span>
+      Order Now
+    </a>
+
+    <!-- Mobile burger -->
+    <button id="mobile-menu-btn" class="md:hidden text-cream-muted hover:text-gold transition-colors"
+            aria-label="Open navigation menu">
+      <span class="material-symbols-outlined">menu</span>
+    </button>
+  </div>
+
+  <!-- Mobile drawer -->
+  <div id="mobile-menu"
+       class="md:hidden hidden flex-col gap-0 border-t border-outline-subtle bg-surface-dim/95 backdrop-blur-xl">
+    <a href="#about"   onclick="closeMobileMenu()" class="px-8 py-4 text-cream-muted hover:text-gold hover:bg-surface-low transition-colors border-b border-outline-subtle text-sm">About</a>
+    <a href="#menu"    onclick="closeMobileMenu()" class="px-8 py-4 text-cream-muted hover:text-gold hover:bg-surface-low transition-colors border-b border-outline-subtle text-sm">Menu</a>
+    <a href="#reviews" onclick="closeMobileMenu()" class="px-8 py-4 text-cream-muted hover:text-gold hover:bg-surface-low transition-colors border-b border-outline-subtle text-sm">Reviews</a>
+    <a href="#visit"   onclick="closeMobileMenu()" class="px-8 py-4 text-cream-muted hover:text-gold hover:bg-surface-low transition-colors text-sm">Visit Us</a>
+  </div>
+</nav>
+
+
+<!-- ════════════════════════════════════════════════════
+     HERO
+════════════════════════════════════════════════════ -->
+<section id="hero" class="relative min-h-screen flex flex-col justify-center items-center overflow-hidden">
+
+  <!-- Background image -->
+  <div class="absolute inset-0 z-0">
+    <img
+      alt="Wood-fired pizza on rustic wooden board with warm atmospheric lighting"
+      class="w-full h-full object-cover opacity-45 scale-105"
+      src="https://lh3.googleusercontent.com/aida-public/AB6AXuAkhwglDqA2YqRcgQ0O84xzbaAm9yp574aqF-qs7ybHiwp6xx6YstrVoH5bcs7pobnnU954rVrBO3M7CzQBjkQbfDj7V2fXfDR8zFOMpfX4Z1HgA5zlPSSVfW4lpoRJ0V__ZyvSU6_JyG_S3QF2SSNWfBzhDssezscS-yNwlQIG2iswSqkXps1EG-Vw0zZC1jt_4Tcv14v-HPP_LFQ6ZLjAVeIQuPfKKgejGQ5bs3MaIEu9NFlvHlPAgYXGj7ZM2ykFS2wH4EKhR8rd"
+    />
+    <div class="absolute inset-0 bg-background/55"></div>
+    <div class="absolute inset-0 hero-overlay"></div>
+  </div>
+
+  <!-- Content -->
+  <div class="relative z-10 max-w-4xl mx-auto px-6 text-center">
+
+    <!-- Badge -->
+    <div class="floating mb-8 inline-flex items-center gap-2.5 bg-surface-high/40 backdrop-blur-md px-5 py-2 rounded-full border border-outline/30">
+      <span class="material-symbols-outlined text-gold text-base"
+            style="font-variation-settings:'FILL' 1;">outdoor_grill</span>
+      <span class="font-body text-[11px] uppercase tracking-[0.22em] text-cream-muted">
+        The Artisanal Hearth Experience
+      </span>
+    </div>
+
+    <!-- Heading -->
+    <h1 class="font-headline text-6xl sm:text-7xl md:text-9xl text-gold italic tracking-tight leading-none mb-6 floating-slow">
+      Slice of Heaven
+    </h1>
+
+    <!-- Tagline -->
+    <p class="font-body text-lg md:text-2xl text-cream-muted font-light tracking-wide mb-12 max-w-xl mx-auto">
+      Wood-fired. Hand-crafted. <em class="text-cream not-italic font-medium">Heavenly.</em>
+    </p>
+
+    <!-- CTAs -->
+    <div class="flex flex-col sm:flex-row gap-5 justify-center items-center">
+      <a href="#menu"
+         class="btn-primary-glow group relative inline-flex items-center gap-2 px-10 py-4 bg-primary text-on-primary rounded font-semibold uppercase tracking-widest text-sm hover:bg-primary-dim transition-all duration-300 hover:scale-95">
+        <span class="material-symbols-outlined text-base" style="font-variation-settings:'FILL' 1;">local_pizza</span>
+        Order Now
+      </a>
+      <a href="#about"
+         class="inline-flex items-center gap-2 px-10 py-4 border border-gold text-gold rounded font-semibold uppercase tracking-widest text-sm hover:bg-gold/10 transition-all duration-300">
+        <span class="material-symbols-outlined text-base">info</span>
+        Our Story
+      </a>
+    </div>
+  </div>
+
+  <!-- Scroll indicator -->
+  <div class="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2">
+    <span class="font-body text-[9px] uppercase tracking-[0.35em] text-cream-muted/50">Discover</span>
+    <div class="bounce-indicator w-px h-10 bg-gradient-to-b from-gold to-transparent"></div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════════════════
+     ABOUT
+════════════════════════════════════════════════════ -->
+<section id="about" class="bg-surface-low py-28 px-6">
+  <div class="max-w-6xl mx-auto">
+
+    <!-- Section header -->
+    <div class="text-center mb-20 reveal">
+      <p class="font-body text-xs uppercase tracking-[0.25em] text-gold mb-4">Our Story</p>
+      <h2 class="font-headline text-4xl md:text-5xl text-cream italic gold-rule-center mb-6">
+        Born from the Flames
+      </h2>
+      <p class="font-body text-cream-muted max-w-2xl mx-auto leading-relaxed text-base">
+        Since 2008, we've been perfecting the art of the wood-fired pie. Every pizza that leaves our hearth carries fifteen years of passion, craft, and obsession with flavour.
+      </p>
+    </div>
+
+    <!-- Feature grid -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+      <!-- Card 1 -->
+      <div class="reveal delay-100 group bg-card border border-outline-subtle rounded-xl p-8 hover:border-gold/30 transition-all duration-400">
+        <div class="w-14 h-14 rounded-full bg-surface-high flex items-center justify-center mb-6 group-hover:bg-primary/20 transition-colors duration-300">
+          <span class="material-symbols-outlined text-primary text-2xl"
+                style="font-variation-settings:'FILL' 1;">local_fire_department</span>
+        </div>
+        <h3 class="font-headline text-xl text-cream mb-3">900° Hearth</h3>
+        <p class="font-body text-sm text-cream-muted leading-relaxed">
+          Our custom-built stone oven reaches 900°F — the only way to achieve that signature blistered crust and perfectly molten centre in under 90 seconds.
+        </p>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="reveal delay-200 group bg-card border border-outline-subtle rounded-xl p-8 hover:border-gold/30 transition-all duration-400">
+        <div class="w-14 h-14 rounded-full bg-surface-high flex items-center justify-center mb-6 group-hover:bg-primary/20 transition-colors duration-300">
+          <span class="material-symbols-outlined text-primary text-2xl"
+                style="font-variation-settings:'FILL' 1;">eco</span>
+        </div>
+        <h3 class="font-headline text-xl text-cream mb-3">Garden to Hearth</h3>
+        <p class="font-body text-sm text-cream-muted leading-relaxed">
+          Sun-ripened San Marzano tomatoes, local buffalo mozzarella, and hand-picked herbs. We partner with local farms to bring the freshest ingredients to your table every day.
+        </p>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="reveal delay-300 group bg-card border border-outline-subtle rounded-xl p-8 hover:border-gold/30 transition-all duration-400">
+        <div class="w-14 h-14 rounded-full bg-surface-high flex items-center justify-center mb-6 group-hover:bg-primary/20 transition-colors duration-300">
+          <span class="material-symbols-outlined text-primary text-2xl"
+                style="font-variation-settings:'FILL' 1;">timer</span>
+        </div>
+        <h3 class="font-headline text-xl text-cream mb-3">48-Hour Dough</h3>
+        <p class="font-body text-sm text-cream-muted leading-relaxed">
+          Our slow-fermented sourdough base — proofed for a full 48 hours — yields a crust that's airy, slightly tangy, and utterly unforgettable with every bite.
+        </p>
+      </div>
+    </div>
+
+    <!-- About image + text row -->
+    <div class="mt-24 grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+      <div class="reveal-left">
+        <div class="rounded-xl overflow-hidden aspect-[4/3]">
+          <img
+            alt="Close-up of artisan hands kneading pizza dough with flour, rustic kitchen background"
+            class="w-full h-full object-cover"
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuBCYx56jvmmeSq7Yv1x_KtqMYKRMzU6Fx-R4r-UJO6laMctXCXm_5WqXDly5qqXP18atmCMcJqh28yTzDjdwV3HkpyX9EH4smwN3nF1Be0clmUgNOpCH2cGTNQqa4vVJ5DpusEy-5oRndKtWlw5bMVNTDXfPnuf1BcsYWvUxVBDawWYKxcn79TToRJOW6Lg07OLMyyl9sC-STqG9amv6X7zSc8uC2dSzeBi2UBO7k5NgRrXOi3r-Qf6q1VXZnOM-EKto199AoIC3bjs"
+          />
+        </div>
+      </div>
+      <div class="reveal-right">
+        <p class="font-body text-xs uppercase tracking-[0.25em] text-gold mb-4">The Craft</p>
+        <h3 class="font-headline text-3xl md:text-4xl text-cream italic mb-6 gold-rule">
+          Handmade with Heritage
+        </h3>
+        <p class="font-body text-cream-muted leading-relaxed mb-6">
+          Every stretch of dough is done by hand. Every sauce is made from scratch each morning. We don't cut corners because we believe great pizza can't be rushed — it can only be earned through care.
+        </p>
+        <p class="font-body text-cream-muted leading-relaxed">
+          Our head pizzaiolo trained in Naples and brings over 20 years of tradition to each pie. When you taste a Slice of Heaven pizza, you taste that legacy.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="flame-divider"></div>
+
+
+<!-- ════════════════════════════════════════════════════
+     MENU
+════════════════════════════════════════════════════ -->
+<section id="menu" class="bg-surface-container py-28 px-6">
+  <div class="max-w-6xl mx-auto">
+
+    <!-- Section header -->
+    <div class="text-center mb-16 reveal">
+      <p class="font-body text-xs uppercase tracking-[0.25em] text-gold mb-4">Our Selection</p>
+      <h2 class="font-headline text-4xl md:text-5xl text-gold italic gold-rule-center mb-6">
+        Signature Pies
+      </h2>
+      <p class="font-body text-cream-muted max-w-xl mx-auto leading-relaxed">
+        Four seasons, four styles, one obsession. Every pie is built on our signature 48-hour sourdough and fired to perfection in our wood-burning hearth.
+      </p>
+    </div>
+
+    <!-- Pizza grid — from Stitch, with reveal animations -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10">
+
+      <!-- Card 1: The Hearthstone -->
+      <div class="reveal delay-100 menu-card bg-card rounded-xl overflow-hidden border border-outline-subtle">
+        <div class="aspect-[16/10] overflow-hidden relative">
+          <img alt="The Hearthstone — buffalo mozzarella, prosciutto and truffle honey wood-fired pizza"
+               class="card-img w-full h-full object-cover"
+               src="https://lh3.googleusercontent.com/aida-public/AB6AXuCSAxMlslHfO_DiiAZCldmz5y4nw3Z9Us_KAMVToMDK0AJUj5srAVW5ZQyFkxaoycTz96oMi2_2CIgAhqOYXMSTEfJlEHD6jwVqfDbVWACs_UAqF5GsxLNX9_fZcx7AgZlV_MFZd9auWEAwsWSs4Dy4VN5TGKjaMqQQGCOEFAsZCigWwKePcqICxFNjaiVTcYVnkSTQAI9h43RMwbxSdJXxdgoQd647s7cTnSjx6FeS5qm_C9IcKJlEe8rM5oNPMr7rrIuYhl2_4_WJ"/>
+          <div class="absolute inset-0 bg-gradient-to-t from-card via-transparent to-transparent opacity-70"></div>
+          <span class="absolute top-4 left-4 bg-primary text-on-primary text-[10px] uppercase tracking-widest px-3 py-1 rounded font-semibold">
+            Chef's Pick
+          </span>
+        </div>
+        <div class="p-7">
+          <div class="flex justify-between items-start mb-2">
+            <h3 class="font-headline text-2xl text-cream">The Hearthstone</h3>
+            <span class="font-headline text-xl text-gold font-bold">$24</span>
+          </div>
+          <p class="font-body text-sm text-cream-muted leading-relaxed mb-6">
+            San Marzano tomatoes, buffalo mozzarella, 24-month aged prosciutto di Parma, and a drizzle of organic truffle honey on a charred sourdough base.
+          </p>
+          <button class="card-btn w-full py-3 rounded border border-gold/30 text-gold text-sm font-semibold uppercase tracking-wider transition-all duration-300">
+            Add to Order
+          </button>
+        </div>
+      </div>
+
+      <!-- Card 2: Calabrese Heat -->
+      <div class="reveal delay-200 menu-card bg-card rounded-xl overflow-hidden border border-outline-subtle">
+        <div class="aspect-[16/10] overflow-hidden relative">
+          <img alt="Calabrese Heat — spicy nduja, red onion, smoked provolone pizza"
+               class="card-img w-full h-full object-cover"
+               src="https://lh3.googleusercontent.com/aida-public/AB6AXuAVukvEk1Fz46aOyCauSvRmikBKBTB_R_wgvXcqzoHi4zwtt00zB2YE0PNVPgxCczQ5IBBbvMygYtZ4nOnN2WXUuyUDO7SSBpwSrVcHoBkJhy3oSavKY-M-jtUilPF0jbuxRitC_dyooXidCfhoWzBsW5SbVTH5yqBRQvTSe5lTjaQt-_FBAw41BcpHqkt8LX19NFrJFMnxbQ5-3KV6QG0N6lyZSdVjJhRwmY_hJ8DBMTLut5c0xpSh6qjqQUqg8DhFknECoN0TMzi5"/>
+          <div class="absolute inset-0 bg-gradient-to-t from-card via-transparent to-transparent opacity-70"></div>
+          <span class="absolute top-4 left-4 bg-surface-high text-cream-muted text-[10px] uppercase tracking-widest px-3 py-1 rounded font-semibold border border-outline-subtle">
+            Spicy
+          </span>
+        </div>
+        <div class="p-7">
+          <div class="flex justify-between items-start mb-2">
+            <h3 class="font-headline text-2xl text-cream">Calabrese Heat</h3>
+            <span class="font-headline text-xl text-gold font-bold">$22</span>
+          </div>
+          <p class="font-body text-sm text-cream-muted leading-relaxed mb-6">
+            Spicy Nduja sausage, red onion marmalade, roasted peppers, and smoked provolone on a 72-hour fermented sourdough base with a chilli oil finish.
+          </p>
+          <button class="card-btn w-full py-3 rounded border border-gold/30 text-gold text-sm font-semibold uppercase tracking-wider transition-all duration-300">
+            Add to Order
+          </button>
+        </div>
+      </div>
+
+      <!-- Card 3: Wild Forest -->
+      <div class="reveal delay-300 menu-card bg-card rounded-xl overflow-hidden border border-outline-subtle">
+        <div class="aspect-[16/10] overflow-hidden relative">
+          <img alt="Wild Forest — roasted mushrooms, confit garlic cream, pecorino romano pizza"
+               class="card-img w-full h-full object-cover"
+               src="https://lh3.googleusercontent.com/aida-public/AB6AXuBKZlv4_FGH915iCTpqjLynV-Ya1lGbCnWT96utlPIx7i8XH_O3VSGR07PrvJL3XMhgR0Wv02j4Ay4DJCya2OsqiUdDvLJABC_UbPY_jBsW5hVP2BGpqOheyM56zJkjm3W231jj7OjquKod4e7oF8F4PcdpNIFuL9fcdtQhTZt1ixwKxkS4DxBKh9Dujm5s8fK9piDRsZfd6c6apVTUMC8ucNkSNZvvBlw0z34kpVvWDEcobzV_qbugr687eC7pVXg5kW0y58dnY4ny"/>
+          <div class="absolute inset-0 bg-gradient-to-t from-card via-transparent to-transparent opacity-70"></div>
+          <span class="absolute top-4 left-4 bg-surface-high text-cream-muted text-[10px] uppercase tracking-widest px-3 py-1 rounded font-semibold border border-outline-subtle">
+            Vegetarian
+          </span>
+        </div>
+        <div class="p-7">
+          <div class="flex justify-between items-start mb-2">
+            <h3 class="font-headline text-2xl text-cream">Wild Forest</h3>
+            <span class="font-headline text-xl text-gold font-bold">$21</span>
+          </div>
+          <p class="font-body text-sm text-cream-muted leading-relaxed mb-6">
+            Roasted forest mushrooms, confit garlic cream, fresh thyme, and shaved pecorino romano with a bright lemon-zest finish on a white base.
+          </p>
+          <button class="card-btn w-full py-3 rounded border border-gold/30 text-gold text-sm font-semibold uppercase tracking-wider transition-all duration-300">
+            Add to Order
+          </button>
+        </div>
+      </div>
+
+      <!-- Card 4: Garden Vellum -->
+      <div class="reveal delay-400 menu-card bg-card rounded-xl overflow-hidden border border-outline-subtle">
+        <div class="aspect-[16/10] overflow-hidden relative">
+          <img alt="Garden Vellum — heirloom tomatoes, artichokes, olives, arugula pizza overhead shot"
+               class="card-img w-full h-full object-cover"
+               src="https://lh3.googleusercontent.com/aida-public/AB6AXuAf_xAwPD6kTViyVZK30tiVzbKZlG9uKGFPKYortwt0V20XawvFwLC6rNlbBWD4IaIw9kcu4Y8yMJrT43ZI3Y7CIUOe_g7wH2ur6-LLDFChi2UTB_F1GeCkH33JO9UW2vjgUePEISFzg6BrkBzo6Y3VLN-6cPz_4kmh49PCtaPzfsESjdRtu5FKCW04jn82Td0vAOU_vhGIRHQb8janybXstug8jxDh5ADx8QpmXDNXzzkdIz7LFyYus-G57eeuaJOyPkls0AQrx8wR"/>
+          <div class="absolute inset-0 bg-gradient-to-t from-card via-transparent to-transparent opacity-70"></div>
+          <span class="absolute top-4 left-4 bg-gold text-surface-dim text-[10px] uppercase tracking-widest px-3 py-1 rounded font-semibold">
+            Vegan
+          </span>
+        </div>
+        <div class="p-7">
+          <div class="flex justify-between items-start mb-2">
+            <h3 class="font-headline text-2xl text-cream">Garden Vellum</h3>
+            <span class="font-headline text-xl text-gold font-bold">$19</span>
+          </div>
+          <p class="font-body text-sm text-cream-muted leading-relaxed mb-6">
+            Heirloom tomatoes, marinated artichokes, Castelvetrano olives, and fresh rocket on a garlic-infused base. Light, bright, and full of life.
+          </p>
+          <button class="card-btn w-full py-3 rounded border border-gold/30 text-gold text-sm font-semibold uppercase tracking-wider transition-all duration-300">
+            Add to Order
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- View full menu CTA -->
+    <div class="text-center mt-14 reveal">
+      <a href="#visit"
+         class="inline-flex items-center gap-2 border border-gold/40 text-gold px-8 py-3 rounded text-sm uppercase tracking-wider font-semibold hover:bg-gold/10 transition-all duration-300">
+        <span class="material-symbols-outlined text-base">menu_book</span>
+        See Full Menu
+      </a>
+    </div>
+  </div>
+</section>
+
+<div class="flame-divider"></div>
+
+
+<!-- ════════════════════════════════════════════════════
+     REVIEWS
+════════════════════════════════════════════════════ -->
+<section id="reviews" class="bg-background py-28 px-6">
+  <div class="max-w-6xl mx-auto">
+
+    <!-- Header -->
+    <div class="text-center mb-16 reveal">
+      <p class="font-body text-xs uppercase tracking-[0.25em] text-gold mb-4">What People Say</p>
+      <h2 class="font-headline text-4xl md:text-5xl text-cream italic gold-rule-center">
+        Our Guests Love Us
+      </h2>
+    </div>
+
+    <!-- Reviews grid -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+      <!-- Review 1 -->
+      <div class="reveal delay-100 review-card bg-card border border-outline-subtle rounded-xl p-8">
+        <div class="stars text-lg mb-4">★★★★★</div>
+        <p class="font-body text-sm text-cream-muted leading-relaxed mb-6 italic">
+          "Hands down the best pizza I've had outside of Naples. The Hearthstone is an absolute masterpiece — the truffle honey takes it somewhere transcendent."
+        </p>
+        <div class="flex items-center gap-3 border-t border-outline-subtle pt-5">
+          <div class="w-10 h-10 rounded-full bg-surface-high flex items-center justify-center text-gold font-headline text-lg">M</div>
+          <div>
+            <p class="font-body text-sm font-semibold text-cream">Marco T.</p>
+            <p class="font-body text-xs text-cream-muted">Food Critic, The Daily Dish</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Review 2 -->
+      <div class="reveal delay-200 review-card bg-card border border-outline-subtle rounded-xl p-8">
+        <div class="stars text-lg mb-4">★★★★★</div>
+        <p class="font-body text-sm text-cream-muted leading-relaxed mb-6 italic">
+          "The atmosphere, the smell of the wood fire as you walk in, the gorgeous dark decor — and then the pizza. Every single visit feels like a special occasion."
+        </p>
+        <div class="flex items-center gap-3 border-t border-outline-subtle pt-5">
+          <div class="w-10 h-10 rounded-full bg-surface-high flex items-center justify-center text-gold font-headline text-lg">S</div>
+          <div>
+            <p class="font-body text-sm font-semibold text-cream">Sarah K.</p>
+            <p class="font-body text-xs text-cream-muted">Regular Guest</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Review 3 -->
+      <div class="reveal delay-300 review-card bg-card border border-outline-subtle rounded-xl p-8">
+        <div class="stars text-lg mb-4">★★★★★</div>
+        <p class="font-body text-sm text-cream-muted leading-relaxed mb-6 italic">
+          "The Calabrese Heat is wickedly good — the perfect amount of fire. And that 48-hour dough? You can genuinely taste the difference. Worth every penny."
+        </p>
+        <div class="flex items-center gap-3 border-t border-outline-subtle pt-5">
+          <div class="w-10 h-10 rounded-full bg-surface-high flex items-center justify-center text-gold font-headline text-lg">J</div>
+          <div>
+            <p class="font-body text-sm font-semibold text-cream">James R.</p>
+            <p class="font-body text-xs text-cream-muted">Verified via Google</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Star summary bar -->
+    <div class="mt-16 reveal flex flex-col md:flex-row items-center justify-center gap-6 md:gap-16 bg-card border border-outline-subtle rounded-xl p-8">
+      <div class="text-center">
+        <p class="font-headline text-6xl text-gold italic">4.9</p>
+        <div class="stars text-xl">★★★★★</div>
+        <p class="font-body text-xs text-cream-muted mt-1">Google Reviews</p>
+      </div>
+      <div class="hidden md:block w-px h-16 bg-outline-subtle"></div>
+      <div class="text-center">
+        <p class="font-headline text-6xl text-gold italic">2,400+</p>
+        <p class="font-body text-xs text-cream-muted mt-2">Happy customers</p>
+      </div>
+      <div class="hidden md:block w-px h-16 bg-outline-subtle"></div>
+      <div class="text-center">
+        <p class="font-headline text-6xl text-gold italic">15</p>
+        <p class="font-body text-xs text-cream-muted mt-2">Years of craft</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="flame-divider"></div>
+
+
+<!-- ════════════════════════════════════════════════════
+     VISIT US
+════════════════════════════════════════════════════ -->
+<section id="visit" class="bg-surface-low py-28 px-6">
+  <div class="max-w-6xl mx-auto">
+
+    <!-- Header -->
+    <div class="text-center mb-16 reveal">
+      <p class="font-body text-xs uppercase tracking-[0.25em] text-gold mb-4">Come See Us</p>
+      <h2 class="font-headline text-4xl md:text-5xl text-cream italic gold-rule-center">
+        Visit Us
+      </h2>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
+
+      <!-- Info cards -->
+      <div class="space-y-6 reveal-left">
+
+        <!-- Address -->
+        <div class="flex gap-5 bg-card border border-outline-subtle rounded-xl p-6">
+          <div class="flex-shrink-0 w-12 h-12 rounded-full bg-surface-high flex items-center justify-center">
+            <span class="material-symbols-outlined text-primary"
+                  style="font-variation-settings:'FILL' 1;">location_on</span>
+          </div>
+          <div>
+            <h4 class="font-body font-semibold text-cream mb-1">Location</h4>
+            <p class="font-body text-sm text-cream-muted leading-relaxed">
+              42 Ember Lane, Artisan Quarter<br/>
+              New York, NY 10001
+            </p>
+          </div>
+        </div>
+
+        <!-- Hours -->
+        <div class="flex gap-5 bg-card border border-outline-subtle rounded-xl p-6">
+          <div class="flex-shrink-0 w-12 h-12 rounded-full bg-surface-high flex items-center justify-center">
+            <span class="material-symbols-outlined text-primary"
+                  style="font-variation-settings:'FILL' 1;">schedule</span>
+          </div>
+          <div class="w-full">
+            <h4 class="font-body font-semibold text-cream mb-3">Hours</h4>
+            <div class="space-y-1.5">
+              <div class="flex justify-between font-body text-sm text-cream-muted">
+                <span>Monday – Thursday</span>
+                <span class="text-cream">12:00 – 22:00</span>
+              </div>
+              <div class="flex justify-between font-body text-sm text-cream-muted">
+                <span>Friday – Saturday</span>
+                <span class="text-cream">12:00 – 23:30</span>
+              </div>
+              <div class="flex justify-between font-body text-sm text-cream-muted">
+                <span>Sunday</span>
+                <span class="text-cream">12:00 – 21:00</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Phone / contact -->
+        <div class="flex gap-5 bg-card border border-outline-subtle rounded-xl p-6">
+          <div class="flex-shrink-0 w-12 h-12 rounded-full bg-surface-high flex items-center justify-center">
+            <span class="material-symbols-outlined text-primary"
+                  style="font-variation-settings:'FILL' 1;">phone</span>
+          </div>
+          <div>
+            <h4 class="font-body font-semibold text-cream mb-1">Reservations</h4>
+            <p class="font-body text-sm text-cream-muted mb-3">
+              Call us or book online — we recommend reserving your table on weekends.
+            </p>
+            <a href="tel:+12125550147"
+               class="inline-flex items-center gap-1.5 text-gold text-sm font-semibold hover:text-cream transition-colors duration-300">
+              +1 (212) 555-0147
+              <span class="material-symbols-outlined text-base">arrow_forward</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- CTA -->
+        <a href="tel:+12125550147"
+           class="group flex items-center justify-center gap-2 w-full py-4 bg-primary text-on-primary rounded font-semibold uppercase tracking-widest text-sm hover:bg-primary-dim transition-all duration-300 hover:scale-[0.98]">
+          <span class="material-symbols-outlined text-base" style="font-variation-settings:'FILL' 1;">event_available</span>
+          Reserve a Table
+        </a>
+      </div>
+
+      <!-- Map placeholder -->
+      <div class="reveal-right">
+        <div class="rounded-xl overflow-hidden border border-outline-subtle h-80 lg:h-full min-h-[340px] bg-card relative flex items-center justify-center">
+          <!-- Map background using pizza oven image for ambience -->
+          <img
+            alt="Warm rustic interior of Slice of Heaven — stone walls, warm candlelight, wood-fired oven"
+            class="absolute inset-0 w-full h-full object-cover opacity-30"
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuAkhwglDqA2YqRcgQ0O84xzbaAm9yp574aqF-qs7ybHiwp6xx6YstrVoH5bcs7pobnnU954rVrBO3M7CzQBjkQbfDj7V2fXfDR8zFOMpfX4Z1HgA5zlPSSVfW4lpoRJ0V__ZyvSU6_JyG_S3QF2SSNWfBzhDssezscS-yNwlQIG2iswSqkXps1EG-Vw0zZC1jt_4Tcv14v-HPP_LFQ6ZLjAVeIQuPfKKgejGQ5bs3MaIEu9NFlvHlPAgYXGj7ZM2ykFS2wH4EKhR8rd"
+          />
+          <div class="relative z-10 text-center px-8">
+            <span class="material-symbols-outlined text-5xl text-primary mb-4 block"
+                  style="font-variation-settings:'FILL' 1;">location_on</span>
+            <h4 class="font-headline text-2xl text-cream italic mb-2">42 Ember Lane</h4>
+            <p class="font-body text-sm text-cream-muted mb-6">Artisan Quarter, New York, NY 10001</p>
+            <a href="https://maps.google.com" target="_blank" rel="noopener"
+               class="inline-flex items-center gap-2 bg-surface-high/80 backdrop-blur-sm border border-outline text-cream-muted px-5 py-2.5 rounded text-sm hover:text-gold hover:border-gold/40 transition-all duration-300">
+              <span class="material-symbols-outlined text-base">open_in_new</span>
+              Open in Maps
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════════════════
+     FOOTER
+════════════════════════════════════════════════════ -->
+<footer class="bg-surface-dim border-t border-outline-subtle">
+
+  <!-- Top footer -->
+  <div class="max-w-6xl mx-auto px-6 py-16 grid grid-cols-1 md:grid-cols-3 gap-12">
+
+    <!-- Brand -->
+    <div>
+      <div class="flex items-center gap-2 mb-4">
+        <span class="material-symbols-outlined text-primary text-xl"
+              style="font-variation-settings:'FILL' 1;">local_fire_department</span>
+        <span class="font-headline text-lg italic text-cream">Slice of Heaven</span>
+      </div>
+      <p class="font-body text-sm text-cream-muted leading-relaxed mb-6">
+        Wood-fired. Hand-crafted. Heavenly.<br/>
+        Artisanal Neapolitan pizza since 2008.
+      </p>
+      <!-- Socials -->
+      <div class="flex gap-3">
+        <a href="#" aria-label="Instagram"
+           class="w-9 h-9 rounded-full bg-surface-high flex items-center justify-center text-cream-muted hover:text-gold hover:bg-surface-highest transition-all duration-300">
+          <span class="material-symbols-outlined text-base">photo_camera</span>
+        </a>
+        <a href="#" aria-label="Facebook"
+           class="w-9 h-9 rounded-full bg-surface-high flex items-center justify-center text-cream-muted hover:text-gold hover:bg-surface-highest transition-all duration-300">
+          <span class="material-symbols-outlined text-base">thumb_up</span>
+        </a>
+        <a href="#" aria-label="Twitter/X"
+           class="w-9 h-9 rounded-full bg-surface-high flex items-center justify-center text-cream-muted hover:text-gold hover:bg-surface-highest transition-all duration-300">
+          <span class="material-symbols-outlined text-base">alternate_email</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Quick links -->
+    <div>
+      <h5 class="font-body text-xs uppercase tracking-[0.2em] text-gold mb-5">Navigate</h5>
+      <ul class="space-y-3">
+        <li><a href="#about"  class="font-body text-sm text-cream-muted hover:text-gold transition-colors duration-300">About Us</a></li>
+        <li><a href="#menu"   class="font-body text-sm text-cream-muted hover:text-gold transition-colors duration-300">Menu</a></li>
+        <li><a href="#reviews" class="font-body text-sm text-cream-muted hover:text-gold transition-colors duration-300">Reviews</a></li>
+        <li><a href="#visit"  class="font-body text-sm text-cream-muted hover:text-gold transition-colors duration-300">Visit Us</a></li>
+      </ul>
+    </div>
+
+    <!-- Contact -->
+    <div>
+      <h5 class="font-body text-xs uppercase tracking-[0.2em] text-gold mb-5">Contact</h5>
+      <ul class="space-y-3">
+        <li class="flex items-center gap-2 font-body text-sm text-cream-muted">
+          <span class="material-symbols-outlined text-base text-primary/70">location_on</span>
+          42 Ember Lane, New York, NY
+        </li>
+        <li class="flex items-center gap-2 font-body text-sm text-cream-muted">
+          <span class="material-symbols-outlined text-base text-primary/70">phone</span>
+          +1 (212) 555-0147
+        </li>
+        <li class="flex items-center gap-2 font-body text-sm text-cream-muted">
+          <span class="material-symbols-outlined text-base text-primary/70">mail</span>
+          hello@sliceofheaven.com
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Bottom bar -->
+  <div class="border-t border-outline-subtle px-6 py-6">
+    <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-3">
+      <p class="font-body text-xs text-cream-muted/60">
+        © 2026 Slice of Heaven. All rights reserved.
+      </p>
+      <div class="flex gap-6">
+        <a href="#" class="font-body text-xs text-cream-muted/60 hover:text-gold transition-colors duration-300">Privacy Policy</a>
+        <a href="#" class="font-body text-xs text-cream-muted/60 hover:text-gold transition-colors duration-300">Terms of Use</a>
+        <a href="#" class="font-body text-xs text-cream-muted/60 hover:text-gold transition-colors duration-300">Accessibility</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+
+<!-- ════════════════════════════════════════════════════
+     JAVASCRIPT
+════════════════════════════════════════════════════ -->
+<script>
+  // ── Navbar scroll effect ──────────────────────────
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 60) {
+      navbar.classList.add('navbar-scrolled');
+    } else {
+      navbar.classList.remove('navbar-scrolled');
+    }
+  }, { passive: true });
+
+  // ── Mobile menu toggle ────────────────────────────
+  const mobileBtn  = document.getElementById('mobile-menu-btn');
+  const mobileMenu = document.getElementById('mobile-menu');
+
+  mobileBtn.addEventListener('click', () => {
+    const open = mobileMenu.classList.toggle('hidden');
+    mobileMenu.classList.toggle('flex', !open);
+  });
+
+  function closeMobileMenu() {
+    mobileMenu.classList.add('hidden');
+    mobileMenu.classList.remove('flex');
+  }
+
+  // ── Scroll-reveal (IntersectionObserver) ─────────
+  const REVEAL_CLASSES = ['reveal', 'reveal-left', 'reveal-right'];
+
+  function initReveal() {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+    REVEAL_CLASSES.forEach(cls => {
+      document.querySelectorAll('.' + cls).forEach(el => observer.observe(el));
+    });
+  }
+
+  // Respect prefers-reduced-motion: reveal immediately
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    REVEAL_CLASSES.forEach(cls => {
+      document.querySelectorAll('.' + cls).forEach(el => el.classList.add('visible'));
+    });
+  } else {
+    initReveal();
+  }
+
+  // ── Active nav link on scroll ─────────────────────
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('nav a[href^="#"]');
+
+  const sectionObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const id = entry.target.getAttribute('id');
+        navLinks.forEach(link => {
+          const isActive = link.getAttribute('href') === '#' + id;
+          link.classList.toggle('text-gold', isActive);
+          link.classList.toggle('text-cream-muted', !isActive);
+        });
+      }
+    });
+  }, { rootMargin: '-40% 0px -55% 0px' });
+
+  sections.forEach(s => sectionObserver.observe(s));
+</script>
+
+</body>
+</html>
